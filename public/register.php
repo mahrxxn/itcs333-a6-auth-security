@@ -7,7 +7,7 @@ session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $token = $_POST['csrf'] ?? null;
+    $token = $_POST['csrf_token'] ?? null;
 
     if (!is_string($token) || !csrf_validate($token)) {
         http_response_code(403);
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
   <h1>Register</h1>
   <form method="post" action="register.php">
-    <input type="hidden" name="csrf" value="<?php echo csrf_token(); ?>">
+    <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
     <label>Username <input name="username" required></label><br>
     <label>Password <input type="password" name="password" required></label><br>
     <button type="submit">Register</button>
